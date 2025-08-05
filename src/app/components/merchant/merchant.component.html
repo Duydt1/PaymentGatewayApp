@@ -1,0 +1,250 @@
+
+<!-- Content Header (Page header) -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">Merchant</h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active">Merchant List</li>
+        </ol>
+      </div>
+
+    </div><!-- /.row -->
+  </div><!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+<!-- Content Header (Page header) -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <button (click)="isFormVisible.set(true)" class="btn btn-block bg-gradient-success">Add new</button>
+        </ol>
+      </div>
+
+    </div><!-- /.row -->
+  </div><!-- /.container-fluid -->
+</div>
+@if(isFormVisible()){
+  <div class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-3">
+        <div class="col-md-12">
+          <!-- general form elements -->
+          <div class="card card-primary">
+            <div class="card-header">
+              <h3 class="card-title">
+                @if(isUpdate())
+                {Edit Merchant}
+                @else{Add new Merchant}
+
+              </h3>
+            </div>
+            <!-- /.card-header -->
+            <!-- form start -->
+            <form>
+              <div class="card-body">
+                <div class="row">
+                  <div class="form-group col-sm-6">
+                    <label for="name">Name</label>
+                    <input type="text" class="form-control" [(ngModel)]="objMerchant.name" name="name" id="name" placeholder="Merchant name">
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="shortName">Short Name </label>
+                    <input type="text" class="form-control" [(ngModel)]="objMerchant.shortName" name="shortName" id="shortName" placeholder="Short merchant name can only contain letters, numbers, and spaces.">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="form-group col-sm-6">
+                    <label for="contactName">Contact Name</label>
+                    <input type="text" class="form-control" [(ngModel)]="objMerchant.contactName" name="contactName" id="contactName" placeholder="Contact name can only contain letters and spaces.">
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="contactEmail">Contact Email </label><code> (Username đăng nhập tài khoản)</code>
+                    <input type="email" class="form-control" [(ngModel)]="objMerchant.contactEmail" name="contactEmail" id="contactEmail" placeholder="Contact Email">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="form-group col-sm-6">
+                    <label for="contactPhone">Contact Phone</label>
+                    <input type="text" ng-invalid-maxlength="11" class="form-control" [(ngModel)]="objMerchant.contactPhone" name="contactPhone" id="contactPhone" id="contactPhone" placeholder="Contact Phone">
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="identity">Identity</label>
+                    <input type="text" class="form-control" [(ngModel)]="objMerchant.identity" name="identity" id="identity" placeholder="Identity">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="form-group col-sm-6">
+                    <label for="address">Address</label>
+                    <input type="text" class="form-control" [(ngModel)]="objMerchant.address" name="address" id="address" placeholder="Address">
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="paymentType">Payment Type </label>
+                    <code> (Chọn loại thanh quyết toán qua merchant hoặc qua terminal)
+                      </code>
+                    @if(isUpdate()){
+                      <select disabled class="custom-select rounded-0" id="paymentType"  name="paymentType" [(ngModel)]="objMerchant.paymentType" style="width: 100%;">
+                        <option value="1">Merchant</option>
+                        <option value="0">Terminal</option>
+                      </select>
+                    }
+                    @else{
+                      <select class="custom-select rounded-0" id="paymentType" [(ngModel)]="objMerchant.paymentType" name="paymentType">
+                        <option>-- Select payment type --</option>
+                        <option value="1">Merchant</option>
+                        <option value="0">Terminal</option>
+                      </select>
+                    }
+                  </div>
+
+                </div>
+
+                <div class="row">
+                  <div class="form-group col-sm-3">
+                    <label for="password">Password</label>
+                    <input type="password" class="form-control" [(ngModel)]="objMerchant.password" name="password" id="password" placeholder="Password">
+                  </div>
+                  <div class="form-group col-sm-3">
+                    <label for="webhookUrl">Webhook Url</label>
+                    <input type="webhookUrl" class="form-control" [(ngModel)]="objMerchant.webhookUrl" name="webhookUrl" id="webhookUrl" placeholder="webhookUrl">
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="partnerType">Partner Type</label>
+                    <select class="custom-select rounded-0" id="partnerType" [(ngModel)]="objMerchant.partnerType" name="partnerType">
+                        <option value="1">VNPayQR</option>
+                        <option value="2">VietQR</option>
+                        <option value="3">UnionPay QR</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <!-- /.card-body -->
+
+              <div class="card-footer row">
+                <div class="col-sm-2">
+                  @if(!isUpdate()){
+                    <button type="button" class="btn bg-gradient-success" (click)="onCreate()">Submit</button>
+                  }@else{
+                    <button type="button" class="btn bg-gradient-success" (click)="onUpdate()">Update</button>
+                  }
+                  <button (click)="onClose()" class="btn bg-gradient-danger mx-2">Close</button>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+        <!--/.col (left) -->
+      </div>
+    </div>
+  </div>
+}
+
+
+<!-- Main content -->
+<section class="content">
+  <div class="container-fluid">
+
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+
+            <div class="row g-2 align-items-center">
+              <!-- Ô nhập từ khóa tìm kiếm -->
+              <!-- <div class="col-md-2 d-flex align-items-center">
+                <label for="searchTerm" class="mb-0 mr-2" style="white-space: nowrap;">Search:</label>
+                <input type="text" id="searchTerm" class="form-control form-control"
+                       [(ngModel)]="filterRequest.searchTerm" placeholder="Input search key" (ngModelChange)="onFilterChange()">
+              </div> -->
+
+              <!-- Chọn số lượng hiển thị trên trang -->
+              <div class="col-md-2 d-flex align-items-center">
+                <label for="pageSize" class="mb-0 mr-2" style="white-space: nowrap;">Page Size:</label>
+                <select id="pageSize" class="form-control form-control" [(ngModel)]="filterRequest.pageSize" (ngModelChange)="onFilterChange()">
+                  <option [value]="5">5</option>
+                  <option [value]="10">10</option>
+                  <option [value]="20">20</option>
+                  <option [value]="50">50</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body table-responsive p-0">
+            <table class="table table-hover text-nowrap">
+              <thead>
+                <tr>
+                  <th>Merchant name</th>
+                  <th>Short name</th>
+                  <th>Contact Name</th>
+                  <th>Contact Phone</th>
+                  <th>Contact Email</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of merchantList(); track $index) {
+                  <tr>
+                    <td>{{item.name}}</td>
+                    <td>{{item.shortName}}</td>
+                    <td>{{item.contactName}}</td>
+                    <td>{{item.contactPhone}}</td>
+                    <td>{{item.contactEmail}}</td>
+                    <td>
+                      <tr>
+                        <button type="button" class="btn bg-gradient-warning " (click)="onEdit(item)">Edit</button>
+                        <!-- <button type="button" class="btn bg-gradient-warning mx-2" (click)="onSyncMB(item)">Sync MB</button> -->
+                        <button type="button" class="btn bg-gradient-gray" (click)="openModal(item)">Secret Key</button>
+                        <button type="button"  [disabled]="item.isBankConnected" class="btn bg-gradient-danger mx-2" (click)="onDelete(item.id)">Delete</button>
+                      </tr>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <!-- /.card-body -->
+        </div>
+        <!-- /.card -->
+      </div>
+    </div>
+    <!-- /.row -->
+  </div><!-- /.container-fluid -->
+</section>
+<!-- /.content -->
+<div class="modal" tabindex="-1" id="secretKeyMerchant" >
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add Merchant SecretKey</h5>
+        <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="row">
+            <div class="form-group col-sm-12">
+              <label for="secretKey">Secret Key</label>
+              <input type="text" class="form-control" [(ngModel)]="objMerchant.secretKey" name="secretKey" id="secretKey" placeholder="Secret Key">
+            </div>
+          </div>
+          </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="onAddSecretKey(objMerchant)">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,396 @@
+
+<!-- Content Header (Page header) -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">Order</h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active">Order List</li>
+        </ol>
+      </div>
+
+    </div><!-- /.row -->
+  </div><!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+<!-- Content Header (Page header) -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <button (click)="isFormVisible.set(true)" class="btn btn-block bg-gradient-success">Add new</button>
+        </ol>
+      </div>
+
+    </div><!-- /.row -->
+  </div><!-- /.container-fluid -->
+</div>
+@if(isFormVisible()){
+  <div class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-3">
+        <div class="col-md-12">
+          <!-- general form elements -->
+          <div class="card card-primary">
+            <div class="card-header">
+              <h3 class="card-title">
+                @if(isUpdate())
+                {Edit Order}
+                @else{Add new Order}
+
+              </h3>
+            </div>
+            <!-- /.card-header -->
+            <!-- form start -->
+            <form>
+              <div class="card-body">
+                <div class="row">
+                  <div class="form-group col-sm-4">
+                    <label for="code">Code</label>
+                    <input type="text" class="form-control" [(ngModel)]="objOrder.code" name="code" id="code" placeholder="Code">
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="form-group col-sm-6">
+                    <label for="transactionAmount">Transaction Amount</label>
+                    <input type="text" class="form-control" [(ngModel)]="objOrder.transactionAmount" name="transactionAmount" id="transactionAmount" placeholder="Transaction Amount">
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="discountAmount">Discount Amount</label>
+                    <input type="text" class="form-control" [(ngModel)]="objOrder.discountAmount" name="discountAmount" id="discountAmount" placeholder="Discount Amount">
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="form-group col-sm-12">
+                    <label for="transactionPurpose">Transaction Purpose</label>
+                    <input type="text" class="form-control" [(ngModel)]="objOrder.transactionPurpose" name="transactionPurpose" id="transactionPurpose" placeholder="Transaction Purpose">
+                  </div>
+
+                </div>
+                <div>
+
+
+                </div>
+                <div class="row">
+                  <div class="col-12">
+                    <div class="card">
+                      <div class="card-header">
+                        <a class="btn btn-app bg-secondary" data-toggle="modal" data-target="#modal-xl">
+                          <span class="badge bg-success">{{objOrder.details.length}}</span>
+                          <i class="fa fa-archive"></i> Add Product
+                        </a>
+                      </div>
+                      <div class="card-tools">
+
+                      </div>
+                      <!-- /.card-header -->
+                      <div class="card-body table-responsive p-0" style="min-height: 150px;max-height: 300px;">
+                        <table class="table table-bordered table-striped">
+                          <thead>
+                            <tr>
+                              <th>STT</th>
+                              <th>Product Code</th>
+                              <th>Prodcut Name</th>
+                              <th>Unit</th>
+                              <th>Quantity</th>
+                              <th>Total</th>
+                              <th>DiscountAmount</th>
+                              <th>TotalAfterDiscount</th>
+                              <th>Actions</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            @for (item of objOrder.details; track $index) {
+                              <tr>
+                                <td>{{$index+1}}</td>
+                                <td>{{item.productCode}}</td>
+                                <td>{{item.productName}}</td>
+                                <td>{{item.unit}}</td>
+                                <td>{{item.quantity}}</td>
+                                <td>{{item.total}}</td>
+                                <td>{{item.discountAmount}}</td>
+                                <td>{{item.totalAfterDiscount}}</td>
+                                <td>
+                                  <button type="button" class="btn bg-gradient-warning " (click)="updateDetail($index,item)" data-toggle="modal" data-target="#modal-xl">Edit</button>
+                                  <button type="button" class="btn bg-gradient-danger mx-2" (click)="removeOrderDetail($index)">Delete</button>
+                                </td>
+                              </tr>
+                            }
+
+                          </tbody>
+                        </table>
+                      </div>
+                      <!-- /.card-body -->
+                    </div>
+                    <!-- /.card -->
+                  </div>
+                </div>
+                <!-- /.row -->
+              </div>
+              <!-- /.card-body -->
+
+              <div class="card-footer row">
+                <div class="col-sm-2">
+                  @if(!isUpdate()){
+                    <button type="button" class="btn  bg-gradient-success" (click)="onCreate()"><i class="fas fa-save"></i> Submit</button>
+                  }@else{
+                    <button type="button" class="btn bg-gradient-success" (click)="onUpdate()"><i class="fas fa-save"></i> Update</button>
+                  }
+                  <button (click)="onClose()" class="btn bg-gradient-danger mx-2">Close</button>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+        <!--/.col (left) -->
+      </div>
+    </div>
+  </div>
+}
+
+
+<!-- Main content -->
+<section class="content">
+  <div class="container-fluid">
+
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <div class="row g-2 align-items-center">
+              <!-- Ô nhập từ khóa tìm kiếm -->
+              <div class="col-md-2 d-flex align-items-center">
+                <label for="searchTerm" class="mb-0 mr-2" style="white-space: nowrap;">Search:</label>
+                <input type="text" id="searchTerm" class="form-control form-control"
+                       [(ngModel)]="filterRequest.searchTerm" placeholder="Input search key" (ngModelChange)="onFilterChange()">
+              </div>
+
+              <!-- Chọn ngày bắt đầu -->
+              <div class="col-md-2 d-flex align-items-center">
+                <label for="fromDate" class="mb-0 mr-2" style="white-space: nowrap;">From Date:</label>
+                <input type="date" id="fromDate" class="form-control form-control" [(ngModel)]="filterRequest.fromDate" (ngModelChange)="onFilterChange()">
+              </div>
+
+              <!-- Chọn ngày kết thúc -->
+              <div class="col-md-2 d-flex align-items-center">
+                <label for="toDate" class="mb-0 mr-2" style="white-space: nowrap;">To Date:</label>
+                <input type="date" id="toDate" class="form-control form-control" [(ngModel)]="filterRequest.toDate" (ngModelChange)="onFilterChange()">
+              </div>
+
+              <!-- Chọn số lượng hiển thị trên trang -->
+              <div class="col-md-2 d-flex align-items-center">
+                <label for="pageSize" class="mb-0 mr-2" style="white-space: nowrap;">Page Size:</label>
+                <select id="pageSize" class="form-control form-control" [(ngModel)]="filterRequest.pageSize" (ngModelChange)="onFilterChange()">
+                  <option [value]="5">5</option>
+                  <option [value]="10">10</option>
+                  <option [value]="20">20</option>
+                  <option [value]="50">50</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- /.card-header -->
+          <div class="card-body table-responsive p-0">
+            <table class="table table-hover text-nowrap">
+              <thead>
+                <tr>
+                  <th>Index</th>
+                  <th>Code</th>
+                  <th>Bill Number</th>
+                  <th>Transaction Amount</th>
+                  <th>Discount Amount</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of orderList() | paginate : {
+                  itemsPerPage: filterRequest.pageSize,
+                  currentPage: filterRequest.page,
+                  totalItems: totalItems}; track $index) {
+                  <tr>
+                    <td>{{$index+1}}</td>
+                    <td>{{item.code}}</td>
+                    <td>{{item.billNumber}}</td>
+                    <td>{{item.transactionAmount}}</td>
+                    <td>{{item.discountAmount}}</td>
+                    <td>{{item.statusStr}}</td>
+                    <td>{{ item.createdDate | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+
+                    <td>
+                      <tr>
+                        <button type="button" class="btn bg-gradient-warning " (click)="onEdit(item)">Edit</button>
+                        <button type="button" [disabled]="item.status != 0" class="btn bg-gradient-success mx-2"  (click)="openQrCodeModal(item)">QrCode</button>
+                        <button type="button" class="btn bg-gradient-info" (click)="checkQrCodeStatus(item.id)">Check Order</button>
+                        <button type="button" class="btn bg-gradient-danger mx-2" (click)="onDelete(item.id)">Delete</button>
+                        <button type="button" class="btn bg-gradient-danger mx-2" (click)="onPrintPDF(item.id)">PDF</button>
+                      </tr>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer d-flex justify-content-end">
+            <pagination-controls (pageChange)="changePage($event)" previousLabel="Prev"
+            nextLabel="Next"></pagination-controls>
+          </div>
+
+          <!-- /.card-body -->
+        </div>
+        <!-- /.card -->
+      </div>
+    </div>
+    <!-- /.row -->
+  </div><!-- /.container-fluid -->
+</section>
+<!-- /.content -->
+
+<div class="modal fade" id="modal-xl">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Add new Product</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="row">
+            <div class="form-group col-sm-4">
+              <label for="productCode">Product Code</label>
+              @if(!isUpdateDetail()){
+                <input type="text" class="form-control" [(ngModel)]="objOrderDetail.productCode" name="productCode" id="productCode" placeholder="Product Code">
+              }
+              @else{
+                <input type="text" class="form-control" disabled [(ngModel)]="objOrderDetail.productCode" name="productCode" id="productCode" placeholder="Product Code">
+              }
+            </div>
+            <div class="form-group col-sm-4">
+              <label for="productName">Product Name</label>
+              <input type="text" class="form-control" [(ngModel)]="objOrderDetail.productName" name="productName" id="productName" placeholder="Product Name">
+            </div>
+            <div class="form-group col-sm-4">
+              <label for="unit">Unit</label>
+              <input type="text" class="form-control" [(ngModel)]="objOrderDetail.unit" name="unit" id="unit" placeholder="Unit">
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-sm-4">
+              <label for="price">Price</label>
+              <div class="input-group">
+                <input type="text" class="form-control" (change)="onCalTotal()" [(ngModel)]="objOrderDetail.price" name="price" id="price" placeholder="price">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">$</span>
+                </div>
+              </div>
+            </div>
+            <div class="form-group col-sm-4">
+              <label for="quantity">Quantity</label>
+              <input type="number" class="form-control" (change)="onCalTotal()" [(ngModel)]="objOrderDetail.quantity" name="quantity" id="quantity" placeholder="Quantity">
+            </div>
+            <div class="form-group col-sm-4">
+              <label for="total">Total</label>
+              <div class="input-group">
+                <input type="text" class="form-control" [(ngModel)]="objOrderDetail.total" name="total" id="total" placeholder="Total">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">$</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-sm-4">
+              <label for="discountPercent">Discount Percent</label>
+              <div class="input-group">
+                <input type="number" class="form-control" (change)="onCalTotal()" [(ngModel)]="objOrderDetail.discountPercent" name="discountPercent" id="discountPercent" placeholder="Discount Percent">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">%</span>
+                </div>
+              </div>
+            </div>
+            <div class="form-group col-sm-4">
+              <label for="discountAmount">Discount Amount</label>
+              <div class="input-group">
+                <input type="text" class="form-control" [(ngModel)]="objOrderDetail.discountAmount" name="discountAmount" id="discountAmount" placeholder="Discount Amount">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">$</span>
+                </div>
+              </div>
+            </div>
+            <div class="form-group col-sm-4">
+              <label for="totalAfterDiscount">Total After Discount</label>
+              <input type="text" class="form-control" [(ngModel)]="objOrderDetail.totalAfterDiscount" name="totalAfterDiscount" id="totalAfterDiscount" placeholder="Total After Discount">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        @if(!isUpdateDetail()){
+          <button type="button" class="btn bg-gradient-success" (click)="addOrderDetail()" data-dismiss="modal"><i class="fas fa-save"></i> Save Changes</button>
+        }@else{
+          <button type="button" class="btn bg-gradient-success" (click)="onUpdateOrderDetail()" data-dismiss="modal"><i class="fas fa-save"></i> Save Changes</button>
+        }
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+<div class="modal" tabindex="-1" id="qrCodeModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      @if(!qrCode){
+        <div class="overlay">
+          <i class="fas fa-2x fa-sync fa-spin"></i>
+        </div>
+      }
+      <div class="modal-header">
+        <h5 class="modal-title">Quét mã QR để thanh toán</h5>
+        <button type="button" class="btn-close" (click)="closeQrCodeModal()" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        @if(qrCode){
+          <div class="row">
+            <!-- Cột 1: Hiển thị QR Code -->
+            <div class="col-md-6 text-center">
+              <div class="border p-3">
+                <h5 class="text-danger fw-bold">VIETQR</h5>
+                <qrcode [qrdata]="qrCode.qrCode" [width]="200" [errorCorrectionLevel]="'M'" [allowEmptyString]="true"></qrcode>
+                <p class="mt-2">Số tiền: <strong>{{ qrCode.amount | currency:'VND' }}</strong></p>
+                <p class="small">Người nhận: <strong>{{ qrCode.bankAccountName }}</strong></p>
+              </div>
+            </div>
+
+            <!-- Cột 2: Hiển thị thông tin thanh toán -->
+            <div class="col-md-6">
+              <ul class="list-group">
+                <li class="list-group-item"><strong>Mã thanh toán:</strong> {{ qrCode.billNumber }}</li>
+                <li class="list-group-item"><strong>Tổng:</strong> {{ qrCode.amount | currency:'VND' }}</li>
+              </ul>
+              <!-- <button class="btn btn-primary mt-3 w-100">Sao chép QR</button> -->
+            </div>
+          </div>
+          <div class="countdown-timer text-center mt-3">
+            <p>Expires in: {{ countdownDisplay }}</p>
+          </div>
+        }
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeQrCodeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

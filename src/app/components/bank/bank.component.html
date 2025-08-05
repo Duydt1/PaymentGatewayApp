@@ -1,0 +1,202 @@
+
+<!-- Content Header (Page header) -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">Bank</h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active">Bank List</li>
+        </ol>
+      </div>
+
+    </div><!-- /.row -->
+  </div><!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+<!-- Content Header (Page header) -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <button (click)="isFormVisible.set(true)" class="btn btn-block bg-gradient-success">Add new</button>
+        </ol>
+      </div>
+
+    </div><!-- /.row -->
+  </div><!-- /.container-fluid -->
+</div>
+@if(isFormVisible()){
+  <div class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-3">
+        <div class="col-md-12">
+          <!-- general form elements -->
+          <div class="card card-primary">
+            <div class="card-header">
+              <h3 class="card-title">
+                @if(isUpdate())
+                {Edit Bank}
+                @else{Add new Bank}
+
+              </h3>
+            </div>
+            <!-- /.card-header -->
+            <!-- form start -->
+            <form>
+              <div class="card-body">
+                <div class="row">
+                  <div class="form-group col-sm-6">
+                    <label for="name">Name</label>
+                    <input type="text" class="form-control" [(ngModel)]="objBank.name" name="name" id="name" placeholder="Bank name">
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="shortName">ShortName</label>
+                    <input type="text" class="form-control" [(ngModel)]="objBank.shortName" name="shortName" id="shortName" placeholder="Short bank name can only contain letters, numbers, and spaces.">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="form-group col-sm-6">
+                    <label for="code">Code</label>
+                    <input type="text" class="form-control" [(ngModel)]="objBank.code" name="code" id="code" placeholder="Code">
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="bin">Bin</label>
+                    <input type="text" class="form-control" [(ngModel)]="objBank.bin" name="bin" id="bin" placeholder="Bin">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="form-group col-sm-6">
+                    <label for="swiftCode">SwiftCode</label>
+                    <input type="text" class="form-control" [(ngModel)]="objBank.swiftCode" name="swiftCode" id="swiftCode" placeholder="SwiftCode">
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="support">Support</label>
+                    <input type="text" class="form-control" [(ngModel)]="objBank.support" name="support" id="support" placeholder="Support">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="form-group col-sm-3 custom-control custom-switch">
+                    <input type="checkbox" [(ngModel)]="objBank.transferSupported" name="transferSupported" class="custom-control-input" id="transferSupported">
+                    <label class="custom-control-label" for="transferSupported">Transfer Supported</label>
+                  </div>
+                  <div class="form-group col-sm-3 custom-control custom-switch">
+                    <input type="checkbox" [(ngModel)]="objBank.lookupSupported" name="lookupSupported" class="custom-control-input" id="lookupSupported">
+                    <label class="custom-control-label" for="lookupSupported">Lookup Supported</label>
+                  </div>
+                  <div class="form-group col-sm-3 custom-control custom-switch">
+                    <input type="checkbox" [(ngModel)]="objBank.isTransfer" name="isTransfer" class="custom-control-input" id="isTransfer">
+                    <label class="custom-control-label" for="isTransfer">Is Transfer</label>
+                  </div>
+                </div>
+
+              </div>
+              <!-- /.card-body -->
+
+              <div class="card-footer row">
+                <div class="col-sm-2">
+                  @if(!isUpdate()){
+                    <button type="button" class="btn bg-gradient-success" (click)="onCreate()">Submit</button>
+                  }@else{
+                    <button type="button" class="btn bg-gradient-success" (click)="onUpdate()">Update</button>
+                  }
+                  <button (click)="onClose()" class="btn bg-gradient-danger mx-2">Close</button>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+        <!--/.col (left) -->
+      </div>
+    </div>
+  </div>
+}
+
+
+<!-- Main content -->
+<section class="content">
+  <div class="container-fluid">
+
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+
+            <div class="row g-2 align-items-center">
+              <!-- Ô nhập từ khóa tìm kiếm -->
+              <!-- <div class="col-md-2 d-flex align-items-center">
+                <label for="searchTerm" class="mb-0 mr-2" style="white-space: nowrap;">Search:</label>
+                <input type="text" id="searchTerm" class="form-control form-control"
+                       [(ngModel)]="filterRequest.searchTerm" placeholder="Input search key" (ngModelChange)="onFilterChange()">
+              </div> -->
+
+              <!-- Chọn số lượng hiển thị trên trang -->
+              <div class="col-md-2 d-flex align-items-center">
+                <label for="pageSize" class="mb-0 mr-2" style="white-space: nowrap;">Page Size:</label>
+                <select id="pageSize" class="form-control form-control" [(ngModel)]="filterRequest.pageSize" (ngModelChange)="onFilterChange()">
+                  <option [value]="5">5</option>
+                  <option [value]="10">10</option>
+                  <option [value]="20">20</option>
+                  <option [value]="50">50</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body table-responsive p-0">
+            <table class="table table-hover text-nowrap">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Short name</th>
+                  <th>Logo</th>
+                  <th>Code</th>
+                  <th>Bin</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of bankList()| paginate : {
+                  itemsPerPage: filterRequest.pageSize,
+                  currentPage: filterRequest.page,
+                  totalItems: totalItems}; track $index) {
+                  <tr>
+                    <td>{{item.name}}</td>
+                    <td>{{item.shortName}}</td>
+                    <td>{{item.logo}}</td>
+                    <td>{{item.code}}</td>
+                    <td>{{item.bin}}</td>
+                    <td>
+                      <tr>
+                        <button type="button" class="btn bg-gradient-warning " (click)="onEdit(item)">Edit</button>
+                        <button type="button" class="btn bg-gradient-danger mx-2" (click)="onDelete(item.id)">Delete</button>
+                      </tr>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer d-flex justify-content-end">
+            <pagination-controls (pageChange)="changePage($event)" previousLabel="Prev"
+            nextLabel="Next"></pagination-controls>
+          </div>
+          <!-- /.card-body -->
+        </div>
+        <!-- /.card -->
+      </div>
+    </div>
+    <!-- /.row -->
+  </div><!-- /.container-fluid -->
+</section>
+<!-- /.content -->

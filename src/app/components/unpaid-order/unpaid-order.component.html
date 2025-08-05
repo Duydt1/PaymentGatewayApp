@@ -1,0 +1,247 @@
+
+<!-- Content Header (Page header) -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">Unpaid Order</h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active">Unpaid Order List</li>
+        </ol>
+      </div>
+
+    </div><!-- /.row -->
+  </div><!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+<!-- Content Header (Page header) -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+        </ol>
+      </div>
+
+    </div><!-- /.row -->
+  </div><!-- /.container-fluid -->
+</div>
+@if(isFormVisible()){
+  <div class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-3">
+        <div class="col-md-12">
+          <!-- general form elements -->
+          <div class="card card-primary">
+            <div class="card-header">
+              <h3 class="card-title">
+                @if(isUpdate())
+                {Edit Order}
+                @else{Add new Order}
+
+              </h3>
+            </div>
+            <!-- /.card-header -->
+            <!-- form start -->
+            <form>
+              <div class="card-body">
+                <div class="row">
+                  <div class="form-group col-sm-6">
+                    <label for="code">Code</label>
+                    <input type="text" class="form-control" [(ngModel)]="objOrder.code" name="code" id="code" placeholder="Code">
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="transactionAmount">Transaction Amount</label>
+                    <input type="text" class="form-control" [(ngModel)]="objOrder.transactionAmount" name="transactionAmount" id="transactionAmount" placeholder="Transaction Amount">
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="form-group col-sm-6">
+                    <label for="transactionPurpose">Transaction Purpose</label>
+                    <input type="text" class="form-control" [(ngModel)]="objOrder.transactionAmount" name="transactionPurpose" id="transactionPurpose" placeholder="Transaction Amount">
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="partnerType">Status</label>
+                    <select class="custom-select rounded-0" id="partnerType" [(ngModel)]="objOrder.status" name="partnerType">
+                        <option value="0">New</option>
+                        <option value="1">Paid</option>
+                        <option value="2">Canceled</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12">
+                    <div class="card">
+                      <div class="card-header">
+                        <a class="btn btn-app bg-secondary" data-toggle="modal" data-target="#modal-xl">
+                          <span class="badge bg-success">{{objOrder.details.length}}</span>
+                          <i class="fa fa-archive"></i> Add Product
+                        </a>
+                      </div>
+                      <div class="card-tools">
+
+                      </div>
+                      <!-- /.card-header -->
+                      <div class="card-body table-responsive p-0" style="min-height: 150px;max-height: 300px;">
+                        <table class="table table-bordered table-striped">
+                          <thead>
+                            <tr>
+                              <th>STT</th>
+                              <th>Product Code</th>
+                              <th>Prodcut Name</th>
+                              <th>Unit</th>
+                              <th>Quantity</th>
+                              <th>Total</th>
+                              <th>DiscountAmount</th>
+                              <th>TotalAfterDiscount</th>
+                              <th>Actions</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            @for (item of objOrder.details; track $index) {
+                              <tr>
+                                <td>{{$index+1}}</td>
+                                <td>{{item.productCode}}</td>
+                                <td>{{item.productName}}</td>
+                                <td>{{item.unit}}</td>
+                                <td>{{item.quantity}}</td>
+                                <td>{{item.total}}</td>
+                                <td>{{item.discountAmount}}</td>
+                                <td>{{item.totalAfterDiscount}}</td>
+                                <td>
+                                  <button type="button" class="btn bg-gradient-warning " disabled data-toggle="modal" data-target="#modal-xl">Edit</button>
+                                  <button type="button" class="btn bg-gradient-danger mx-2" disabled >Delete</button>
+                                </td>
+                              </tr>
+                            }
+
+                          </tbody>
+                        </table>
+                      </div>
+                      <!-- /.card-body -->
+                    </div>
+                    <!-- /.card -->
+                  </div>
+                </div>
+                <!-- /.row -->
+              </div>
+              <!-- /.card-body -->
+
+              <div class="card-footer row">
+                <div class="col-sm-2">
+                    <button type="button" class="btn bg-gradient-success" (click)="onUpdate()"><i class="fas fa-save"></i> Update</button>
+                  <button (click)="onClose()" class="btn bg-gradient-danger mx-2">Close</button>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+        <!--/.col (left) -->
+      </div>
+    </div>
+  </div>
+}
+
+
+<!-- Main content -->
+<section class="content">
+  <div class="container-fluid">
+
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <div class="row g-2 align-items-center">
+              <!-- Ô nhập từ khóa tìm kiếm -->
+              <div class="col-md-2 d-flex align-items-center">
+                <label for="searchTerm" class="mb-0 mr-2" style="white-space: nowrap;">Search:</label>
+                <input type="text" id="searchTerm" class="form-control form-control"
+                       [(ngModel)]="filterRequest.searchTerm" placeholder="Input search key" (ngModelChange)="onFilterChange()">
+              </div>
+
+              <!-- Chọn ngày bắt đầu -->
+              <div class="col-md-2 d-flex align-items-center">
+                <label for="fromDate" class="mb-0 mr-2" style="white-space: nowrap;">From Date:</label>
+                <input type="date" id="fromDate" class="form-control form-control" [(ngModel)]="filterRequest.fromDate" (ngModelChange)="onFilterChange()">
+              </div>
+
+              <!-- Chọn ngày kết thúc -->
+              <div class="col-md-2 d-flex align-items-center">
+                <label for="toDate" class="mb-0 mr-2" style="white-space: nowrap;">To Date:</label>
+                <input type="date" id="toDate" class="form-control form-control" [(ngModel)]="filterRequest.toDate" (ngModelChange)="onFilterChange()">
+              </div>
+
+              <!-- Chọn số lượng hiển thị trên trang -->
+              <div class="col-md-2 d-flex align-items-center">
+                <label for="pageSize" class="mb-0 mr-2" style="white-space: nowrap;">Page Size:</label>
+                <select id="pageSize" class="form-control form-control" [(ngModel)]="filterRequest.pageSize" (ngModelChange)="onFilterChange()">
+                  <option [value]="5">5</option>
+                  <option [value]="10">10</option>
+                  <option [value]="20">20</option>
+                  <option [value]="50">50</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- /.card-header -->
+          <div class="card-body table-responsive p-0">
+            <table class="table table-hover text-nowrap">
+              <thead>
+                <tr>
+                  <th>Index</th>
+                  <th>Code</th>
+                  <th>Bill Number</th>
+                  <th>Transaction Amount</th>
+                  <th>Discount Amount</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of orderList() | paginate : {
+                  itemsPerPage: filterRequest.pageSize,
+                  currentPage: filterRequest.page,
+                  totalItems: totalItems}; track $index) {
+                  <tr>
+                    <td>{{$index+1}}</td>
+                    <td>{{item.code}}</td>
+                    <td>{{item.billNumber}}</td>
+                    <td>{{item.transactionAmount}}</td>
+                    <td>{{item.discountAmount}}</td>
+                    <td>{{item.statusStr}}</td>
+                    <td>{{ item.createdDate | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+
+                    <td>
+                      <tr>
+                        <button type="button" class="btn bg-gradient-warning " (click)="onEdit(item)">Edit</button>
+                      </tr>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer d-flex justify-content-end">
+            <pagination-controls (pageChange)="changePage($event)" previousLabel="Prev"
+            nextLabel="Next"></pagination-controls>
+          </div>
+
+          <!-- /.card-body -->
+        </div>
+        <!-- /.card -->
+      </div>
+    </div>
+    <!-- /.row -->
+  </div><!-- /.container-fluid -->
+</section>
+<!-- /.content -->
+
+

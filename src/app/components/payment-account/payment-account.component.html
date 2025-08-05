@@ -1,0 +1,169 @@
+
+<!-- Content Header (Page header) -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">PaymentAccount</h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+          <li class="breadcrumb-item active">PaymentAccount List</li>
+        </ol>
+      </div>
+
+    </div><!-- /.row -->
+  </div><!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+<!-- Content Header (Page header) -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <button (click)="isFormVisible.set(true)" class="btn btn-block bg-gradient-success">Add new</button>
+        </ol>
+      </div>
+
+    </div><!-- /.row -->
+  </div><!-- /.container-fluid -->
+</div>
+@if(isFormVisible()){
+  <div class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-3">
+        <div class="col-md-12">
+          <!-- general form elements -->
+          <div class="card card-primary">
+            <div class="card-header">
+              <h3 class="card-title">
+                @if(isUpdate())
+                {Edit PaymentAccount}
+                @else{Add new PaymentAccount}
+
+              </h3>
+            </div>
+            <!-- /.card-header -->
+            <!-- form start -->
+            <form>
+              <div class="card-body">
+                 <div class="row">
+                  <div class="form-group col-sm-3">
+                    <label for="bankId">Bank</label>
+                    <select class="custom-select rounded-0" id="bankId" [(ngModel)]="objPaymentAccount.bankId" name="bankId">
+                      <option>-- Select bank --</option>
+                      @for(item of bankList(); track $index){
+                        <option [value]="item.id">{{item.code}} - {{item.name}}</option>
+                      }
+                    </select>
+                  </div>
+                  <div class="form-group col-sm-3">
+                    <label for="bankAccountNumber">Bank Account Number</label>
+                    <input type="text" class="form-control" [(ngModel)]="objPaymentAccount.bankAccountNumber" name="bankAccountNumber" id="bankAccountNumber" placeholder="Bank Account Number">
+                  </div>
+                  <div class="form-group col-sm-3">
+                    <label for="bankAccountName">Bank Account Name</label>
+                    <input type="text" class="form-control" [(ngModel)]="objPaymentAccount.bankAccountName" name="bankAccountName" id="bankAccountName" placeholder="Bank Account Name">
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="form-group col-sm-6 form-check form-switch">
+                  <input class="form-check-input" type="checkbox" name="isDefault" id="isDefault" [(ngModel)]="objPaymentAccount.isDefault">
+                  <label class="form-check-label" for="flexSwitchCheckChecked">Default Account</label>
+                </div>
+                </div>
+              </div>
+              <!-- /.card-body -->
+
+              <div class="card-footer row">
+                <div class="col-sm-2">
+                  @if(!isUpdate()){
+                    <button type="button" class="btn bg-gradient-success" (click)="onCreate()">Submit</button>
+                  }@else{
+                    <button type="button" class="btn bg-gradient-success" (click)="onUpdate()">Update</button>
+                  }
+                  <button (click)="onClose()" class="btn bg-gradient-danger mx-2">Close</button>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+        <!--/.col (left) -->
+      </div>
+    </div>
+  </div>
+}
+
+
+<!-- Main content -->
+<section class="content">
+  <div class="container-fluid">
+
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+
+            <div class="row g-2 align-items-center">
+              <!-- Ô nhập từ khóa tìm kiếm -->
+              <!-- <div class="col-md-2 d-flex align-items-center">
+                <label for="searchTerm" class="mb-0 mr-2" style="white-space: nowrap;">Search:</label>
+                <input type="text" id="searchTerm" class="form-control form-control"
+                       [(ngModel)]="filterRequest.searchTerm" placeholder="Input search key" (ngModelChange)="onFilterChange()">
+              </div> -->
+
+              <!-- Chọn số lượng hiển thị trên trang -->
+              <div class="col-md-2 d-flex align-items-center">
+                <label for="pageSize" class="mb-0 mr-2" style="white-space: nowrap;">Page Size:</label>
+                <select id="pageSize" class="form-control form-control" [(ngModel)]="filterRequest.pageSize" (ngModelChange)="onFilterChange()">
+                  <option [value]="5">5</option>
+                  <option [value]="10">10</option>
+                  <option [value]="20">20</option>
+                  <option [value]="50">50</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body table-responsive p-0">
+            <table class="table table-hover text-nowrap">
+              <thead>
+                <tr>
+                  <th>Bank Account Name</th>
+                  <th>Bank Account Number</th>
+                  <th>Default</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of paymentAccountList(); track $index) {
+                  <tr>
+                    <td>{{item.bankAccountName}}</td>
+                    <td>{{item.bankAccountNumber}}</td>
+                    <td>{{item.isDefault}}</td>
+                    <td>
+                      <tr>
+                        <button type="button" class="btn bg-gradient-warning " (click)="onEdit(item)">Edit</button>
+                        <button type="button" class="btn bg-gradient-danger mx-2" (click)="onDelete(item.id)">Delete</button>
+                      </tr>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <!-- /.card-body -->
+        </div>
+        <!-- /.card -->
+      </div>
+    </div>
+    <!-- /.row -->
+  </div><!-- /.container-fluid -->
+</section>
+<!-- /.content -->
+
